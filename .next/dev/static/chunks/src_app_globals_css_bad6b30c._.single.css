@@ -971,6 +971,10 @@ body {
   width: 1px;
 }
 
+.w-56 {
+  width: 14rem;
+}
+
 .min-w-0 {
   min-width: 0;
 }
@@ -1005,6 +1009,10 @@ body {
 
 .max-w-max {
   max-width: max-content;
+}
+
+.max-w-md {
+  max-width: 28rem;
 }
 
 .flex-1 {
@@ -1089,6 +1097,16 @@ body {
   animation: 2s cubic-bezier(.4, 0, .6, 1) infinite pulse;
 }
 
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin {
+  animation: 1s linear infinite spin;
+}
+
 .cursor-default {
   cursor: default;
 }
@@ -1156,6 +1174,10 @@ body {
 
 .items-stretch {
   align-items: stretch;
+}
+
+.justify-start {
+  justify-content: flex-start;
 }
 
 .justify-center {
@@ -1468,6 +1490,10 @@ body {
   background-color: #0000;
 }
 
+.bg-secondary\/30 {
+  background-color: hsl(var(--secondary) / .3);
+}
+
 .fill-current {
   fill: currentColor;
 }
@@ -1754,6 +1780,10 @@ body {
 
 .font-semibold {
   font-weight: 600;
+}
+
+.uppercase {
+  text-transform: uppercase;
 }
 
 .tabular-nums {
@@ -2308,6 +2338,10 @@ body {
 
 .focus\:text-primary-foreground:focus {
   color: hsl(var(--primary-foreground));
+}
+
+.focus\:text-destructive:focus {
+  color: hsl(var(--destructive));
 }
 
 .focus\:opacity-100:focus {
