@@ -523,11 +523,22 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$reduxjs$2f
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$redux$2f$slices$2f$authSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/redux/slices/authSlice.ts [app-ssr] (ecmascript)");
 ;
 ;
+// Load state from localStorage
+const loadState = ()=>{
+    if ("TURBOPACK compile-time truthy", 1) return undefined;
+    //TURBOPACK unreachable
+    ;
+};
+const preloadedState = loadState();
 const store = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$reduxjs$2f$toolkit$2f$dist$2f$redux$2d$toolkit$2e$modern$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$locals$3e$__["configureStore"])({
     reducer: {
         auth: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$redux$2f$slices$2f$authSlice$2e$ts__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["default"]
-    }
+    },
+    preloadedState
 });
+// Save state to localStorage on every change
+if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+;
 }),
 "[project]/src/components/providers.tsx [app-ssr] (ecmascript)", ((__turbopack_context__) => {
 "use strict";

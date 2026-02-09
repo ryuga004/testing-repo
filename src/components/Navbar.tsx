@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Search, Heart, User, Menu, X, Bell, LogOut } from "lucide-react";
@@ -20,10 +20,16 @@ import {
 
 const Navbar = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
   const router = useRouter();
   const dispatch = useDispatch();
   const { user, isAuthenticated } = useSelector((state: RootState) => state.auth);
+
+  // Use useEffect to ensure client-only state is handled after hydration
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleLogout = () => {
     dispatch(logout());
@@ -74,7 +80,7 @@ const Navbar = () => {
             <Bell className="h-4 w-4" />
           </Button>
 
-          {isAuthenticated ? (
+          {mounted && isAuthenticated ? (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full ml-2">
@@ -145,7 +151,7 @@ const Navbar = () => {
                   {link.label}
                 </Link>
               ))}
-              {isAuthenticated ? (
+              {mounted && isAuthenticated ? (
                 <>
                   <DropdownMenuSeparator />
                   <div className="px-3 py-2">

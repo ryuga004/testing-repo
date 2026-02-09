@@ -588,11 +588,41 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$reduxjs$2f
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$redux$2f$slices$2f$authSlice$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/redux/slices/authSlice.ts [app-client] (ecmascript)");
 ;
 ;
+// Load state from localStorage
+const loadState = ()=>{
+    if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
+    ;
+    try {
+        const serializedState = localStorage.getItem("authState");
+        if (serializedState === null) {
+            return undefined;
+        }
+        return {
+            auth: JSON.parse(serializedState)
+        };
+    } catch (err) {
+        return undefined;
+    }
+};
+const preloadedState = loadState();
 const store = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f40$reduxjs$2f$toolkit$2f$dist$2f$redux$2d$toolkit$2e$modern$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$locals$3e$__["configureStore"])({
     reducer: {
         auth: __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$redux$2f$slices$2f$authSlice$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"]
-    }
+    },
+    preloadedState
 });
+// Save state to localStorage on every change
+if ("TURBOPACK compile-time truthy", 1) {
+    store.subscribe(()=>{
+        try {
+            const state = store.getState();
+            const serializedState = JSON.stringify(state.auth);
+            localStorage.setItem("authState", serializedState);
+        } catch (err) {
+        // Ignore write errors
+        }
+    });
+}
 if (typeof globalThis.$RefreshHelpers$ === 'object' && globalThis.$RefreshHelpers !== null) {
     __turbopack_context__.k.registerExports(__turbopack_context__.m, globalThis.$RefreshHelpers$);
 }

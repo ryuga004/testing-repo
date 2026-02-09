@@ -1,6 +1,11 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
   "/browse/page": "app/browse/page.js",
+  "/dashboard/analytics/page": "app/dashboard/analytics/page.js",
+  "/dashboard/favorites/page": "app/dashboard/favorites/page.js",
+  "/dashboard/listings/page": "app/dashboard/listings/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/dashboard/rentals/page": "app/dashboard/rentals/page.js",
   "/item/[id]/page": "app/item/[id]/page.js",
   "/login/page": "app/login/page.js",
   "/page": "app/page.js",
