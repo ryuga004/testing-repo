@@ -727,6 +727,10 @@ body {
   top: .625rem;
 }
 
+.top-24 {
+  top: 6rem;
+}
+
 .z-10 {
   z-index: 10;
 }
@@ -791,6 +795,11 @@ body {
 .my-1 {
   margin-top: .25rem;
   margin-bottom: .25rem;
+}
+
+.my-2 {
+  margin-top: .5rem;
+  margin-bottom: .5rem;
 }
 
 .-ml-4 {
@@ -899,6 +908,10 @@ body {
 
 .mb-0\.5 {
   margin-bottom: .125rem;
+}
+
+.mb-8 {
+  margin-bottom: 2rem;
 }
 
 .line-clamp-2 {
@@ -1078,6 +1091,10 @@ body {
 
 .h-14 {
   height: 3.5rem;
+}
+
+.h-1 {
+  height: .25rem;
 }
 
 .max-h-96 {
@@ -1310,6 +1327,18 @@ body {
 
 .max-w-4xl {
   max-width: 56rem;
+}
+
+.max-w-5xl {
+  max-width: 64rem;
+}
+
+.max-w-\[150px\] {
+  max-width: 150px;
+}
+
+.max-w-xl {
+  max-width: 36rem;
 }
 
 .flex-1 {
@@ -1801,6 +1830,22 @@ body {
   border-color: hsl(var(--primary) / .4);
 }
 
+.border-muted {
+  border-color: hsl(var(--muted));
+}
+
+.border-primary-foreground {
+  border-color: hsl(var(--primary-foreground));
+}
+
+.border-emerald-500\/10 {
+  border-color: #10b9811a;
+}
+
+.border-emerald-500\/20 {
+  border-color: #10b98133;
+}
+
 .border-l-transparent {
   border-left-color: #0000;
 }
@@ -1974,6 +2019,10 @@ body {
   background-color: #f973160d;
 }
 
+.bg-emerald-500\/5 {
+  background-color: #10b9810d;
+}
+
 .fill-current {
   fill: currentColor;
 }
@@ -2128,6 +2177,11 @@ body {
   padding-bottom: .625rem;
 }
 
+.py-10 {
+  padding-top: 2.5rem;
+  padding-bottom: 2.5rem;
+}
+
 .pb-3 {
   padding-bottom: .75rem;
 }
@@ -2210,6 +2264,10 @@ body {
 
 .pl-10 {
   padding-left: 2.5rem;
+}
+
+.pr-10 {
+  padding-right: 2.5rem;
 }
 
 .text-left {
@@ -2310,6 +2368,14 @@ body {
 
 .font-semibold {
   font-weight: 600;
+}
+
+.font-black {
+  font-weight: 900;
+}
+
+.font-extrabold {
+  font-weight: 800;
 }
 
 .uppercase {
@@ -2461,6 +2527,19 @@ body {
 
 .text-orange-600\/80 {
   color: #ea580ccc;
+}
+
+.text-muted-foreground\/50 {
+  color: hsl(var(--muted-foreground) / .5);
+}
+
+.text-orange-600 {
+  --tw-text-opacity: 1;
+  color: rgb(234 88 12 / var(--tw-text-opacity, 1));
+}
+
+.text-emerald-600\/80 {
+  color: #059669cc;
 }
 
 .underline {
@@ -2854,6 +2933,12 @@ body {
   z-index: 20;
 }
 
+.hover\:scale-\[1\.02\]:hover {
+  --tw-scale-x: 1.02;
+  --tw-scale-y: 1.02;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
 .hover\:border-primary:hover {
   border-color: hsl(var(--primary));
 }
@@ -2948,6 +3033,10 @@ body {
 
 .hover\:text-sidebar-accent-foreground:hover {
   color: hsl(var(--sidebar-accent-foreground));
+}
+
+.hover\:text-primary:hover {
+  color: hsl(var(--primary));
 }
 
 .hover\:underline:hover {
@@ -3069,6 +3158,12 @@ body {
 .active\:scale-95:active {
   --tw-scale-x: .95;
   --tw-scale-y: .95;
+  transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+}
+
+.active\:scale-\[0\.98\]:active {
+  --tw-scale-x: .98;
+  --tw-scale-y: .98;
   transform: translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
 }
 
@@ -3728,6 +3823,10 @@ body {
   min-height: calc(100svh - 1rem);
 }
 
+.peer[data-state="checked"] ~ .peer-data-\[state\=checked\]\:border-primary {
+  border-color: hsl(var(--primary));
+}
+
 .peer\/menu-button[data-active="true"] ~ .peer-data-\[active\=true\]\/menu-button\:text-sidebar-accent-foreground {
   color: hsl(var(--sidebar-accent-foreground));
 }
@@ -4041,6 +4140,10 @@ body {
 .\[\&\:has\(\[aria-selected\]\.day-range-end\)\]\:rounded-r-md:has([aria-selected].day-range-end) {
   border-top-right-radius: calc(var(--radius)  - 2px);
   border-bottom-right-radius: calc(var(--radius)  - 2px);
+}
+
+.\[\&\:has\(\[data-state\=checked\]\)\]\:border-primary:has([data-state="checked"]) {
+  border-color: hsl(var(--primary));
 }
 
 .\[\&\:has\(\[role\=checkbox\]\)\]\:pr-0:has([role="checkbox"]) {

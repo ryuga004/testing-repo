@@ -154,8 +154,8 @@ export default function ItemDetailPage() {
                                     <button
                                         onClick={() => setPricingMode("day")}
                                         className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${pricingMode === "day"
-                                                ? "bg-primary text-primary-foreground"
-                                                : "bg-secondary text-secondary-foreground"
+                                            ? "bg-primary text-primary-foreground"
+                                            : "bg-secondary text-secondary-foreground"
                                             }`}
                                     >
                                         ${item.pricePerDay} / day
@@ -163,8 +163,8 @@ export default function ItemDetailPage() {
                                     <button
                                         onClick={() => setPricingMode("week")}
                                         className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${pricingMode === "week"
-                                                ? "bg-primary text-primary-foreground"
-                                                : "bg-secondary text-secondary-foreground"
+                                            ? "bg-primary text-primary-foreground"
+                                            : "bg-secondary text-secondary-foreground"
                                             }`}
                                     >
                                         ${item.pricePerWeek} / week
@@ -205,9 +205,11 @@ export default function ItemDetailPage() {
                                 </div>
 
                                 <div className="mt-5 flex gap-3">
-                                    <Button className="flex-1" disabled={!item.available}>
-                                        {item.available ? "Rent Now" : "Not Available"}
-                                    </Button>
+                                    <Link href={`/checkout/${item.id}?days=${rentalDays}&mode=${pricingMode}`} className="flex-1">
+                                        <Button className="w-full" disabled={!item.available}>
+                                            {item.available ? "Rent Now" : "Not Available"}
+                                        </Button>
+                                    </Link>
                                     <Button variant="outline" size="icon">
                                         <Heart className="h-4 w-4" />
                                     </Button>
