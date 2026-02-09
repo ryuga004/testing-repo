@@ -35,8 +35,8 @@ export default function DashboardLayout({
     const commonNav = [
         { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
         { href: "/dashboard/favorites", label: "Favorites", icon: Heart },
-        { href: "/profile", label: "Profile", icon: User },
-        { href: "/settings", label: "Settings", icon: Settings },
+        { href: "/dashboard/profile", label: "Profile", icon: User },
+        { href: "/dashboard/settings", label: "Settings", icon: Settings },
     ];
 
     const userNav = [

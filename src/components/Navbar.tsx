@@ -73,12 +73,19 @@ const Navbar = () => {
               <Search className="h-4 w-4" />
             </Button>
           </Link>
-          <Button variant="ghost" size="icon" className="text-muted-foreground">
-            <Heart className="h-4 w-4" />
-          </Button>
-          <Button variant="ghost" size="icon" className="text-muted-foreground">
-            <Bell className="h-4 w-4" />
-          </Button>
+          <Link href="/dashboard/favorites">
+            <Button variant="ghost" size="icon" className="text-muted-foreground">
+              <Heart className="h-4 w-4" />
+            </Button>
+          </Link>
+          <Link href="/dashboard/notifications">
+            <Button variant="ghost" size="icon" className="text-muted-foreground relative">
+              <Bell className="h-4 w-4" />
+              {mounted && isAuthenticated && (
+                <span className="absolute top-2 right-2 h-2 w-2 rounded-full bg-primary" />
+              )}
+            </Button>
+          </Link>
 
           {mounted && isAuthenticated ? (
             <DropdownMenu>
