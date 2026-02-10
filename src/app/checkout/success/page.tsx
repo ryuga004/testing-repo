@@ -102,7 +102,11 @@ export default function CheckoutSuccessPage() {
                         <Button className="flex-1 h-12 rounded-xl text-base font-bold gap-2 shadow-lg hover:shadow-primary/30 active:scale-[0.98]" onClick={() => router.push("/dashboard/rentals")}>
                             <ShoppingBag className="h-5 w-5" /> Go to My Rentals
                         </Button>
-                        <Button variant="outline" className="flex-1 h-12 rounded-xl text-base font-bold gap-2" onClick={() => router.push("/dashboard/messages")}>
+                        <Button
+                            variant="outline"
+                            className="flex-1 h-12 rounded-xl text-base font-bold gap-2"
+                            onClick={() => router.push(`/dashboard/messages?userId=${item?.owner.name.split(" ")[0].toLowerCase()}`)}
+                        >
                             <MessageCircle className="h-5 w-5" /> Message Owner
                         </Button>
                     </div>

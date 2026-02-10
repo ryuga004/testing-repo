@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Search, Heart, User, Menu, X, Bell, LogOut } from "lucide-react";
+import { Search, Heart, User, Menu, X, Bell, LogOut, MessageSquare } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { useDispatch, useSelector } from "react-redux";
@@ -76,6 +76,11 @@ const Navbar = () => {
           <Link href="/dashboard/favorites">
             <Button variant="ghost" size="icon" className="text-muted-foreground">
               <Heart className="h-4 w-4" />
+            </Button>
+          </Link>
+          <Link href="/dashboard/messages">
+            <Button variant="ghost" size="icon" className="text-muted-foreground">
+              <MessageSquare className="h-4 w-4" />
             </Button>
           </Link>
           <Link href="/dashboard/notifications">
@@ -167,6 +172,9 @@ const Navbar = () => {
                   </div>
                   <Button variant="ghost" className="justify-start px-3" asChild onClick={() => setMobileOpen(false)}>
                     <Link href="/dashboard">Dashboard</Link>
+                  </Button>
+                  <Button variant="ghost" className="justify-start px-3" asChild onClick={() => setMobileOpen(false)}>
+                    <Link href="/dashboard/messages">Messages</Link>
                   </Button>
                   <Button variant="destructive" className="justify-start px-3" onClick={handleLogout}>
                     <LogOut className="mr-2 h-4 w-4" />

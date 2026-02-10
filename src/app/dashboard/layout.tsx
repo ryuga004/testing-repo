@@ -14,7 +14,8 @@ import {
     Settings,
     PlusCircle,
     BarChart3,
-    ChevronRight
+    ChevronRight,
+    MessageSquare
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Navbar from "@/components/Navbar";
@@ -34,6 +35,7 @@ export default function DashboardLayout({
 
     const commonNav = [
         { href: "/dashboard", label: "Overview", icon: LayoutDashboard },
+        { href: "/dashboard/messages", label: "Messages", icon: MessageSquare },
         { href: "/dashboard/favorites", label: "Favorites", icon: Heart },
         { href: "/dashboard/profile", label: "Profile", icon: User },
         { href: "/dashboard/settings", label: "Settings", icon: Settings },

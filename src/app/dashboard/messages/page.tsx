@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useSelector } from "react-redux";
+import { useSearchParams } from "next/navigation";
 import { RootState } from "@/lib/redux/store";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,13 +44,49 @@ const mockMessages = [
 ];
 
 export default function MessagesPage() {
+    const searchParams = useSearchParams();
+    const userId = searchParams.get("userId");
+
+    const [chats, setChats] = useState(mockChats);
     const [selectedChat, setSelectedChat] = useState(mockChats[0]);
     const [mounted, setMounted] = useState(false);
     const [message, setMessage] = useState("");
+    const [messages, setMessages] = useState(mockMessages);
+    const [searchQuery, setSearchQuery] = useState("");
 
     useEffect(() => {
         setMounted(true);
-    }, []);
+        if (userId) {
+            const chatToSelect = mockChats.find(c => c.user.name.toLowerCase().includes(userId.toLowerCase()));
+            if (chatToSelect) setSelectedChat(chatToSelect);
+        }
+    }, [userId]);
+
+    const filteredChats = useMemo(() => {
+        return chats.filter(c => c.user.name.toLowerCase().includes(searchQuery.toLowerCase()));
+    }, [chats, searchQuery]);
+
+    const handleSendMessage = (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!message.trim()) return;
+
+        const newMessage = {
+            id: Date.now().toString(),
+            sender: "me",
+            text: message,
+            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        };
+
+        setMessages([...messages, newMessage]);
+        setMessage("");
+
+        // Update last message in chat list
+        setChats(prev => prev.map(c =>
+            c.id === selectedChat.id
+                ? { ...c, lastMessage: message, time: "Just now" }
+                : c
+        ));
+    };
 
     if (!mounted) return null;
 
@@ -64,12 +101,17 @@ export default function MessagesPage() {
                     </div>
                     <div className="relative">
                         <Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                        <Input placeholder="Search messages..." className="pl-9 h-10 bg-background/50 border-none ring-1 ring-border/50" />
+                        <Input
+                            placeholder="Search messages..."
+                            className="pl-9 h-10 bg-background/50 border-none ring-1 ring-border/50"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
                     </div>
                 </div>
 
                 <div className="flex-1 overflow-y-auto custom-scrollbar">
-                    {mockChats.map((chat) => (
+                    {filteredChats.map((chat) => (
                         <div
                             key={chat.id}
                             onClick={() => setSelectedChat(chat)}
@@ -141,7 +183,7 @@ export default function MessagesPage() {
                     <div className="flex justify-center">
                         <Badge variant="secondary" className="bg-secondary/40 text-muted-foreground text-[10px] uppercase font-bold px-3">Today</Badge>
                     </div>
-                    {mockMessages.map((msg) => (
+                    {messages.map((msg) => (
                         <div key={msg.id} className={cn(
                             "flex flex-col max-w-[70%] group",
                             msg.sender === "me" ? "ml-auto items-end" : "items-start"
@@ -163,10 +205,7 @@ export default function MessagesPage() {
                 <div className="p-4 bg-card/80 backdrop-blur-md border-t border-border">
                     <form
                         className="flex items-center gap-2"
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            setMessage("");
-                        }}
+                        onSubmit={handleSendMessage}
                     >
                         <Button type="button" variant="ghost" size="icon" className="h-10 w-10 text-muted-foreground"><Paperclip className="h-4 w-4" /></Button>
                         <Input

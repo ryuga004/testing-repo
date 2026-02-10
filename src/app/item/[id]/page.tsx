@@ -215,10 +215,12 @@ export default function ItemDetailPage() {
                                     </Button>
                                 </div>
 
-                                <Button variant="ghost" className="mt-2 w-full gap-2 text-muted-foreground">
-                                    <MessageCircle className="h-4 w-4" />
-                                    Contact Owner
-                                </Button>
+                                <Link href={`/dashboard/messages?userId=${item.owner.name.split(" ")[0].toLowerCase()}`}>
+                                    <Button variant="ghost" className="mt-2 w-full gap-2 text-muted-foreground">
+                                        <MessageCircle className="h-4 w-4" />
+                                        Contact Owner
+                                    </Button>
+                                </Link>
 
                                 <div className="mt-4 flex items-center gap-2 text-xs text-muted-foreground">
                                     <Shield className="h-4 w-4 text-accent" />

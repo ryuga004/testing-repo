@@ -1,20 +1,7 @@
 {
   "/_not-found/page": "app/_not-found/page.js",
-  "/browse/page": "app/browse/page.js",
-  "/checkout/[id]/page": "app/checkout/[id]/page.js",
-  "/checkout/success/page": "app/checkout/success/page.js",
-  "/dashboard/analytics/page": "app/dashboard/analytics/page.js",
-  "/dashboard/favorites/page": "app/dashboard/favorites/page.js",
-  "/dashboard/listings/page": "app/dashboard/listings/page.js",
   "/dashboard/messages/page": "app/dashboard/messages/page.js",
-  "/dashboard/notifications/page": "app/dashboard/notifications/page.js",
   "/dashboard/page": "app/dashboard/page.js",
-  "/dashboard/profile/page": "app/dashboard/profile/page.js",
-  "/dashboard/rentals/page": "app/dashboard/rentals/page.js",
-  "/dashboard/settings/page": "app/dashboard/settings/page.js",
-  "/item/[id]/page": "app/item/[id]/page.js",
   "/list-item/page": "app/list-item/page.js",
-  "/login/page": "app/login/page.js",
-  "/page": "app/page.js",
-  "/register/page": "app/register/page.js"
+  "/page": "app/page.js"
 }
